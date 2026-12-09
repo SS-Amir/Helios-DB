@@ -197,21 +197,25 @@ Weak entities: `Performance_Data` (weak entity owned by `Inverters` via the iden
 
 ## 5. Constraints
 
-**NOT NULL:** `<per column, or "see §2 Null? column">`
+NOT NULL: See §2 `Null?` column (all primary keys, foreign keys reflecting total participation, and mandatory operational attributes are `NOT NULL`; only `Performance_Data.Temperature` allows `NULL` in case a temperature sensor reading is temporarily unavailable).
 
-**UNIQUE:**
+UNIQUE:
 
 | Table | Column(s) | Reason |
 |---|---|---|
-| | | |
+| `Users` | `Username` | Each user must have a distinct login username |
+| `Panel_Strings` | `(Inverter_Serial_Number, Input_Port_Number)` | Two panel strings cannot occupy the exact same DC input port on the same inverter |
 
-**CHECK:**
+CHECK:
 
 | Table | Constraint | Reason |
 |---|---|---|
-| | | |
-
-_Referential actions (ON DELETE / ON UPDATE) are decided in Phase 5 with the SQL._
+| `Operators` | `Work_Shift IN ('Morning', 'Afternoon', 'Night')` | Restricts work shifts to valid operational schedules |
+| `User_Plant_Assignments` | `Granted_Access_Level IN ('ReadOnly', 'Control', 'FullAdmin')` | Enforces predefined RBAC access tiers |
+| `Inverters` | `Rated_Capacity > 0` | Inverter nominal capacity must be strictly positive |
+| `Panel_Strings` | `Panel_Count > 0 AND Section_Capacity > 0 AND Input_Port_Number > 0` | Physical panel counts, capacities, and port numbers must be positive |
+| `Panel_Strings` | `Wiring_Method IN ('Series', 'Parallel')` | Only valid electrical string wiring topologies are allowed |
+| `Performance_Data` | `Voltage >= 0 AND Generated_Power >= 0 AND Generated_Energy >= 0 AND Frequency > 0` | Prevents physically invalid negative electrical telemetry values |
 
 ## 6. Traceability
 
