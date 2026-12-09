@@ -7,6 +7,7 @@
 ## Project Phases
 - [x] Phase 1 — Requirements
 - [x] Phase 2 — ER Model
+- [x] Phase 3 — Relational Schema
 
 ## Phase Documents
 
@@ -26,6 +27,14 @@
 | 🎨 Diagram source (`.drawio`) | [`Helios-db-ER.drawio`](diagrams/Helios-db-ER.drawio) | [`Helios-db-ER-fa.drawio`](diagrams/Helios-db-ER-fa.drawio) |
 | 🖼️ Diagram (SVG) | [`Helios-db-ER.drawio.svg`](diagrams/Helios-db-ER.drawio.svg) | [`Helios-db-ER.fa.drawio.svg`](diagrams/Helios-db-ER-fa.drawio.svg) |
 
+### Phase 3 — Relational Schema (ER → Tables)
+
+| Format | 🇬🇧 English |
+|:--|:--|
+| 📝 Markdown | [`03-relational-schema.md`](docs/03-relational-schema.md) |
+| 🎨 Diagram source (`.drawio`) | [`relational-schema.drawio`](diagrams/relational-schema.drawio) |
+| 🖼️ Diagram (SVG) | [`relational-schema.drawio.svg`](diagrams/relational-schema.drawio.svg) |
+
 ## Repository Structure
 
 ```
@@ -39,6 +48,7 @@ Helios-DB/
 │   ├── requirements.fa.md
 │   ├── 02-er-diagram.md
 │   ├── 02-er-diagram.fa.md
+│   ├── 03-relational-schema.md
 │   └── source/
 │       ├── Helios-db-RC.docx
 │       ├── Helios-db-RC.pdf
@@ -48,7 +58,9 @@ Helios-DB/
 │   ├── Helios-db-ER.drawio
 │   ├── Helios-db-ER.drawio.svg
 │   ├── Helios-db-ER-fa.drawio
-│   └── Helios-db-ER-fa.drawio.svg
+│   ├── Helios-db-ER-fa.drawio.svg
+│   ├── relational-schema.drawio
+│   └── relational-schema.drawio.svg
 └── sql/
     └── queries/
 ```
@@ -75,11 +87,4 @@ Annotated tags mark each completed phase. Use them to jump back to a finished ph
 |---|---|
 | `v0.1-requirements` | Phase 1 — Requirements |
 | `v0.2-er-model` | Phase 2 — ER Model |
-
-**Useful commands**
-```bash
-git tag -n                                   # list tags with messages
-git checkout v0.1-requirements               # inspect a finished phase (detached HEAD)
-git switch -                                 # go back to where you were
-git diff v0.1-requirements..v0.2-er-model    # what changed between two phases
-```
+| `v0.3-relational-schema` | Phase 3 — Relational Schema |
