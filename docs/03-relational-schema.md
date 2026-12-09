@@ -221,9 +221,20 @@ CHECK:
 
 | Phase 2 item | Phase 3 table | How |
 |---|---|---|
-| Entity `<X>` | `<table>` | direct |
-| Relationship `<R>` (1:N) | `<table>.<fk>` | FK on N side |
-| Relationship `<R>` (M:N) | `<bridge>` | two FKs, composite PK |
+| Entity `User` | `Users` | Direct strong entity; `Full_Name` flattened to `First_Name`, `Last_Name` |
+| Multi-valued `User.Phone_Numbers` | `User_Phones` | Separate table with composite PK `(National_ID, Phone_Number)` |
+| Subtypes `Admin`, `Expert`, `Operator` | `Admins`, `Experts`, `Operators` | Disjoint inheritance (Option 8A); shared PK/FK `National_ID` |
+| Entity `Power_Plant` | `Power_Plants` | Direct strong entity; `Location` flattened; derived `Total_Installed_Capacity` omitted |
+| Entity `Inverter` | `Inverters` | Direct strong entity |
+| Entity `Panel_String` | `Panel_Strings` | Direct strong entity |
+| Entity `Register_Map` | `Register_Maps` | Direct strong entity |
+| Multi-valued `Register_Map.Communication_Parameters` | `Register_Map_Parameters` | Separate table with composite PK `(Map_Code, Parameter_Name)` |
+| Weak entity `Performance_Data` | `Performance_Data` | Own table with composite PK `(Inverter_Serial_Number, Timestamp)` |
+| Relationship `is assigned to` (M:N) | `User_Plant_Assignments` | Bridge table with composite PK `(National_ID, Plant_ID)` + `Assignment_Start_Date`, `Granted_Access_Level` |
+| Relationship `are deployed in` (1:N) | `Inverters.Plant_ID` | FK on N side referencing `Power_Plants.Plant_ID` |
+| Relationship `connects to` (1:N) | `Panel_Strings.Inverter_Serial_Number` | FK on N side referencing `Inverters.Serial_Number` + `Wiring_Method`, `Input_Port_Number` |
+| Relationship `follows` (N:1) | `Inverters.Map_Code` | FK on N side referencing `Register_Maps.Map_Code` |
+| Identifying relationship `is logged by` (1:N) | `Performance_Data.Inverter_Serial_Number` | FK and part of composite PK on weak entity table |
 
 ## 7. Diagram
 
