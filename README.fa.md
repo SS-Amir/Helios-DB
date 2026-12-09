@@ -9,6 +9,7 @@
 ## مراحل پروژه
 - [x] مرحله ۱ — سند نیازمندی‌ها
 - [x] مرحله ۲ — مدل ER
+- [x] مرحله ۳ — طرح رابطه‌ای
 
 ## مستندات مراحل
 ### مرحله ۱ — نیازمندی‌ها
@@ -26,6 +27,16 @@
 | 🎨 منبع نمودار (`.drawio`) | [`Helios-db-ER.drawio`](diagrams/Helios-db-ER.drawio) | [`Helios-db-ER-fa.drawio`](diagrams/Helios-db-ER-fa.drawio) |
 | 🖼️ نمودار (SVG) | [`Helios-db-ER.drawio.svg`](diagrams/Helios-db-ER.drawio.svg) | [`Helios-db-ER-fa.drawio.svg`](diagrams/Helios-db-ER-fa.drawio.svg) |
 
+### مرحله ۳ — طرح رابطه‌ای (ER → جدول‌ها)
+
+> از مرحله ۳ به بعد، مستندات هر مرحله فقط به انگلیسی نگه‌داری می‌شوند. این README فارسی همچنان وضعیت کلی پروژه را پیگیری می‌کند.
+
+| قالب | 🇬🇧 انگلیسی |
+|:--|:--|
+| 📝 Markdown | [`03-relational-schema.md`](docs/03-relational-schema.md) |
+| 🎨 منبع نمودار (`.drawio`) | [`relational-schema.drawio`](diagrams/relational-schema.drawio) |
+| 🖼️ نمودار (SVG) | [`relational-schema.drawio.svg`](diagrams/relational-schema.drawio.svg) |
+
 ## ساختار پروژه
 </div>
 
@@ -42,6 +53,7 @@ Helios-DB/
 │   ├── requirements.fa.md
 │   ├── 02-er-diagram.md
 │   ├── 02-er-diagram.fa.md
+│   ├── 03-relational-schema.md
 │   └── source/
 │       ├── Helios-db-RC.docx
 │       ├── Helios-db-RC.pdf
@@ -51,7 +63,9 @@ Helios-DB/
 │   ├── Helios-db-ER.drawio
 │   ├── Helios-db-ER.drawio.svg
 │   ├── Helios-db-ER-fa.drawio
-│   └── Helios-db-ER-fa.drawio.svg
+│   ├── Helios-db-ER-fa.drawio.svg
+│   ├── relational-schema.drawio
+│   └── relational-schema.drawio.svg
 └── sql/
     └── queries/
 ```
@@ -67,6 +81,7 @@ _تکمیل می‌شود._
 - فایل‌های PDF در `docs/source/` از فایل‌های `.docx` تولید می‌شوند. در صورت تغییر `.docx`، دوباره تولید شوند.
 - اگر نمایشگر PDF در GitHub با خطا مواجه شد، از دکمه **Download** استفاده کنید یا `?raw=true` را به انتهای آدرس PDF اضافه کنید تا در نمایشگر داخلی مرورگر باز شود.
 - **اصلاحیه:** فایل‌های PDF در `docs/source/` در کامیت `3158c5cdfdc9ae56bcd86521c268131793e77a83` اصلاح شدند. تگ `v0.1-requirements` نسخهٔ پیش از اصلاح را دارد.
+- **سیاست زبان از مرحله ۳ به بعد:** مستندات هر مرحله فقط به انگلیسی نوشته می‌شوند (نمودارها و فایل‌های SQL نیز همین‌طور). این README فارسی به‌روزرسانی می‌شود تا وضعیت کلی پروژه و فهرست مراحل به فارسی در دسترس باشد.
 ---
 
 > این README به زبان [انگلیسی](README.md) نیز موجود است. هر تغییری در وضعیت پروژه، ساختار یا فهرست مراحل در **هر دو** فایل اعمال می‌شود.
@@ -81,16 +96,6 @@ _تکمیل می‌شود._
 |---|---|
 | `v0.1-requirements` | مرحله ۱ — نیازمندی‌ها |
 | `v0.2-er-model` | مرحله ۲ — مدل ER |
+| `v0.3-relational-schema` | مرحله ۳ — طرح رابطه‌ای |
 
-
-
-
-
-**کامندهای کاربردی**
-```bash
-git tag -n                                   # فهرست برچسب‌ها همراه پیام
-git checkout v0.1-requirements               # دیدن یک مرحلهٔ تمام‌شده (detached HEAD)
-git switch -                                 # بازگشت به جای قبلی
-git diff v0.1-requirements..v0.2-er-model    # تفاوت دو مرحله
-```
 </div>
