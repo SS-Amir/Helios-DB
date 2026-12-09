@@ -191,9 +191,9 @@ FK: `Inverter_Serial_Number` → `Inverters.Serial_Number`
 
 ## 4. 1:1 and weak entities
 
-**1:1:** `<none | one line per case: FK side + UNIQUE>`
+1:1: No standalone 1:1 relationship exists between independent strong entities. However, the disjoint specialization subtypes (`Admins`, `Experts`, `Operators`) each maintain a 1:1 identifying relationship with `Users`, enforced by making `National_ID` both the Primary Key and Foreign Key in each subtype table.
 
-**Weak entities:** `<none | per case: table, composite PK>`
+Weak entities: `Performance_Data` (weak entity owned by `Inverters` via the identifying relationship `is logged by`), mapped to table `Performance_Data` with composite PK `(Inverter_Serial_Number, Timestamp)`.
 
 ## 5. Constraints
 
