@@ -9,26 +9,180 @@ _Note: from Phase 3 onward, phase documents are English-only. The Persian README
 
 | ER construct (from Phase 2) | Rule | Applied to |
 |---|---|---|
-| Strong entity | One table; candidate key → PK | |
-| 1:N relationship | FK on the N side referencing the 1 side | |
-| M:N relationship | Bridge table with composite PK of both FKs | |
-| 1:1 relationship | FK on one side + UNIQUE | |
-| Weak entity | Own table, PK = owner PK + partial key | |
-| Multi-valued attribute | Own table, PK = owner PK + value | |
+| Strong entity | One table; candidate key → PK | `Users`, `Power_Plants`, `Inverters`, `Panel_Strings`, `Register_Maps` |
+| 1:N relationship | FK on the N side referencing the 1 side (relationship attributes also move to N side) | `are deployed in` (`Inverters.Plant_ID`), `follows` (`Inverters.Map_Code`), `connects to` (`Panel_Strings.Inverter_Serial_Number`, `Wiring_Method`, `Input_Port_Number`) |
+| M:N relationship | Bridge table with composite PK of both FKs (+ relationship attributes) | `is assigned to` → `User_Plant_Assignments` |
+| 1:1 relationship | FK on one side + UNIQUE (or shared PK = FK for subtypes) | No standalone 1:1 binary relationship; subtype tables (`Admins`, `Experts`, `Operators`) have a 1:1 PK/FK link to `Users` |
+| Weak entity | Own table, PK = owner PK + partial key | `Performance_Data` (PK = `Inverter_Serial_Number`, `Timestamp`) |
+| Multi-valued attribute | Own table, PK = owner PK + value | `User_Phones`, `Register_Map_Parameters` |
+| Composite attribute | Flattened into its simple component columns | `User.Full_Name` → `First_Name`, `Last_Name`; `Power_Plant.Location` → `Province`, `City`, `Exact_Address` |
+| Derived attribute | Omitted from physical table (computed via queries/views) | `Power_Plant.Total_Installed_Capacity` (calculated as `SUM(Inverters.Rated_Capacity)`) |
+| Disjoint inheritance (Option 8A) | Superclass table + separate table per subclass with shared PK/FK | `Users` (superclass) → `Admins`, `Experts`, `Operators` (subclasses) |
 
 ## 2. Tables
 
-Notation: `<table>(<pk> PK, … , <fk> FK → <parent>.<pk>)`
+Notation: `Table(pk_col PK, ... , fk_col FK → Parent.pk_col)`
 
-### 2.1 `<table_name>`
-**PK:** `<column>`
-**FK:** `<column>` → `<parent>.<pk>`
+### 2.1 Users
+`Users(National_ID PK, Username, First_Name, Last_Name)`
+
+PK: `National_ID`
+FK: none
 
 | Column | Type | Null? | Notes |
 |---|---|---|---|
-| | | | |
+| `National_ID` | `CHAR(10)` | NO | Unique national identifier (PK) |
+| `Username` | `VARCHAR(50)` | NO | Unique login username |
+| `First_Name` | `VARCHAR(50)` | NO | Component of composite `Full_Name` |
+| `Last_Name` | `VARCHAR(50)` | NO | Component of composite `Full_Name` |
 
-### 2.2 …
+### 2.2 User_Phones
+`User_Phones(National_ID PK/FK → Users.National_ID, Phone_Number PK)`
+
+PK: `(National_ID, Phone_Number)`
+FK: `National_ID` → `Users.National_ID`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `National_ID` | `CHAR(10)` | NO | Part of composite PK; references `Users` |
+| `Phone_Number` | `VARCHAR(20)` | NO | Part of composite PK; from multi-valued `Phone_Numbers` |
+
+### 2.3 Admins
+`Admins(National_ID PK/FK → Users.National_ID, Seniority_Level)`
+
+PK: `National_ID`
+FK: `National_ID` → `Users.National_ID`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `National_ID` | `CHAR(10)` | NO | Shared PK/FK from superclass `Users` |
+| `Seniority_Level` | `VARCHAR(30)` | NO | Subtype-specific attribute (e.g., Senior, Lead) |
+
+### 2.4 Experts
+`Experts(National_ID PK/FK → Users.National_ID, Field_of_Expertise)`
+
+PK: `National_ID`
+FK: `National_ID` → `Users.National_ID`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `National_ID` | `CHAR(10)` | NO | Shared PK/FK from superclass `Users` |
+| `Field_of_Expertise` | `VARCHAR(100)` | NO | Subtype-specific attribute (e.g., Electrical, SCADA) |
+
+### 2.5 Operators
+`Operators(National_ID PK/FK → Users.National_ID, Work_Shift)`
+
+PK: `National_ID`
+FK: `National_ID` → `Users.National_ID`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `National_ID` | `CHAR(10)` | NO | Shared PK/FK from superclass `Users` |
+| `Work_Shift` | `VARCHAR(20)` | NO | Subtype-specific attribute (`Morning`, `Afternoon`, `Night`) |
+
+### 2.6 Power_Plants
+`Power_Plants(Plant_ID PK, Plant_Name, Owner_Info, Province, City, Exact_Address, Commissioning_Date)`
+
+PK: `Plant_ID`
+FK: none
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `Plant_ID` | `VARCHAR(20)` | NO | Unique power plant code (PK) |
+| `Plant_Name` | `VARCHAR(100)` | NO | Official name of the solar plant |
+| `Owner_Info` | `VARCHAR(150)` | NO | Owner or operator name/organization |
+| `Province` | `VARCHAR(50)` | NO | Component of composite `Location` |
+| `City` | `VARCHAR(50)` | NO | Component of composite `Location` |
+| `Exact_Address` | `VARCHAR(255)` | NO | Component of composite `Location` |
+| `Commissioning_Date` | `DATE` | NO | Date the plant started operating |
+
+*(Note: Derived attribute `Total_Installed_Capacity` is intentionally excluded from physical columns and computed dynamically from `Inverters.Rated_Capacity`.)*
+
+### 2.7 User_Plant_Assignments
+`User_Plant_Assignments(National_ID PK/FK → Users.National_ID, Plant_ID PK/FK → Power_Plants.Plant_ID, Assignment_Start_Date, Granted_Access_Level)`
+
+PK: `(National_ID, Plant_ID)`
+FK: `National_ID` → `Users.National_ID`; `Plant_ID` → `Power_Plants.Plant_ID`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `National_ID` | `CHAR(10)` | NO | Part of composite PK; references `Users` |
+| `Plant_ID` | `VARCHAR(20)` | NO | Part of composite PK; references `Power_Plants` |
+| `Assignment_Start_Date` | `DATE` | NO | Relationship attribute from `is assigned to` |
+| `Granted_Access_Level` | `VARCHAR(20)` | NO | Relationship attribute (`ReadOnly`, `Control`, `FullAdmin`) |
+
+### 2.8 Register_Maps
+`Register_Maps(Map_Code PK, Protocol_Name, Version)`
+
+PK: `Map_Code`
+FK: none
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `Map_Code` | `VARCHAR(30)` | NO | Unique identifier for register map (PK) |
+| `Protocol_Name` | `VARCHAR(50)` | NO | Communication protocol (e.g., Modbus TCP, Modbus RTU) |
+| `Version` | `VARCHAR(20)` | NO | Protocol/map version (e.g., v1.2) |
+
+### 2.9 Register_Map_Parameters
+`Register_Map_Parameters(Map_Code PK/FK → Register_Maps.Map_Code, Parameter_Name PK)`
+
+PK: `(Map_Code, Parameter_Name)`
+FK: `Map_Code` → `Register_Maps.Map_Code`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `Map_Code` | `VARCHAR(30)` | NO | Part of composite PK; references `Register_Maps` |
+| `Parameter_Name` | `VARCHAR(100)` | NO | Part of composite PK; from multi-valued `Communication_Parameters` |
+
+### 2.10 Inverters
+`Inverters(Serial_Number PK, Brand_Name, Model, Rated_Capacity, Connection_Type, Plant_ID FK → Power_Plants.Plant_ID, Map_Code FK → Register_Maps.Map_Code)`
+
+PK: `Serial_Number`
+FK: `Plant_ID` → `Power_Plants.Plant_ID`; `Map_Code` → `Register_Maps.Map_Code`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `Serial_Number` | `VARCHAR(50)` | NO | Unique manufacturer serial number (PK) |
+| `Brand_Name` | `VARCHAR(50)` | NO | Inverter manufacturer brand |
+| `Model` | `VARCHAR(50)` | NO | Inverter model designation |
+| `Rated_Capacity` | `DECIMAL(10,2)` | NO | Nominal capacity in kW (`> 0`) |
+| `Connection_Type` | `VARCHAR(30)` | NO | Interface type (e.g., RS485, Ethernet, WiFi) |
+| `Plant_ID` | `VARCHAR(20)` | NO | Total participation FK from `are deployed in` |
+| `Map_Code` | `VARCHAR(30)` | NO | Total participation FK from `follows` |
+
+### 2.11 Panel_Strings
+`Panel_Strings(String_ID PK, Panel_Count, Panel_Type, Section_Capacity, Inverter_Serial_Number FK → Inverters.Serial_Number, Wiring_Method, Input_Port_Number)`
+
+PK: `String_ID`
+FK: `Inverter_Serial_Number` → `Inverters.Serial_Number`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `String_ID` | `VARCHAR(30)` | NO | Unique string identifier (PK) |
+| `Panel_Count` | `INT` | NO | Number of panels in the string (`> 0`) |
+| `Panel_Type` | `VARCHAR(50)` | NO | Technology type (e.g., Monocrystalline, Polycrystalline) |
+| `Section_Capacity` | `DECIMAL(10,2)` | NO | Total capacity of the string in kW (`> 0`) |
+| `Inverter_Serial_Number` | `VARCHAR(50)` | NO | Total participation FK from `connects to` |
+| `Wiring_Method` | `VARCHAR(20)` | NO | Relationship attribute (`Series`, `Parallel`) |
+| `Input_Port_Number` | `INT` | NO | Relationship attribute; DC input port on inverter (`> 0`) |
+
+### 2.12 Performance_Data
+`Performance_Data(Inverter_Serial_Number PK/FK → Inverters.Serial_Number, Timestamp PK, Voltage, Generated_Power, Generated_Energy, Frequency, Temperature, Operating_Status)`
+
+PK: `(Inverter_Serial_Number, Timestamp)`
+FK: `Inverter_Serial_Number` → `Inverters.Serial_Number`
+
+| Column | Type | Null? | Notes |
+|---|---|---|---|
+| `Inverter_Serial_Number` | `VARCHAR(50)` | NO | Owner PK/FK from `Inverters` (part of composite PK) |
+| `Timestamp` | `TIMESTAMP` | NO | Partial key identifying time-series log entry |
+| `Voltage` | `DECIMAL(8,2)` | NO | Measured voltage in Volts (`>= 0`) |
+| `Generated_Power` | `DECIMAL(10,2)` | NO | Instantaneous power output in kW (`>= 0`) |
+| `Generated_Energy` | `DECIMAL(12,2)` | NO | Cumulative/interval energy in kWh (`>= 0`) |
+| `Frequency` | `DECIMAL(5,2)` | NO | Grid/output frequency in Hz (`> 0`) |
+| `Temperature` | `DECIMAL(5,2)` | YES | Internal inverter temperature in °C |
+| `Operating_Status` | `VARCHAR(30)` | NO | Status label (e.g., Normal, Fault, Standby) |
+
 
 ## 3. Bridge tables (M:N from Phase 2 §2)
 
