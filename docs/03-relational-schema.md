@@ -183,12 +183,11 @@ FK: `Inverter_Serial_Number` → `Inverters.Serial_Number`
 | `Temperature` | `DECIMAL(5,2)` | YES | Internal inverter temperature in °C |
 | `Operating_Status` | `VARCHAR(30)` | NO | Status label (e.g., Normal, Fault, Standby) |
 
-
 ## 3. Bridge tables (M:N from Phase 2 §2)
 
 | M:N | Bridge table | Composite PK | Extra columns |
 |---|---|---|---|
-| | | | |
+| `User` — `Power_Plant` (`is assigned to`) | `User_Plant_Assignments` | `(National_ID, Plant_ID)` | `Assignment_Start_Date`, `Granted_Access_Level` |
 
 ## 4. 1:1 and weak entities
 
