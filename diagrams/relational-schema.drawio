@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="4VSQ3CZ1YHEuCHdBuh0e">
+    <mxGraphModel dx="1431" dy="846" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t_users" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Users&lt;/b&gt;&lt;hr style=&quot;margin:4px 0;&quot;&gt;&lt;u&gt;&lt;b&gt;PK&lt;/b&gt; National_ID&lt;/u&gt;&lt;br&gt;Username&lt;br&gt;First_Name&lt;br&gt;Last_Name" vertex="1">
+          <mxGeometry height="110" width="170" x="340" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t_phones" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fillColor=#f5f9ff;strokeColor=#6c8ebf;" value="&lt;b&gt;User_Phones&lt;/b&gt;&lt;hr style=&quot;margin:4px 0;&quot;&gt;&lt;u&gt;&lt;b&gt;PK, FK&lt;/b&gt; National_ID&lt;/u&gt;&lt;br&gt;&lt;u&gt;&lt;b&gt;PK&lt;/b&gt; Phone_Number&lt;/u&gt;" vertex="1">
+          <mxGeometry height="80" width="180" x="60" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="t_admins" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Admins&lt;/b&gt;&lt;hr style=&quot;margin:4px 0;&quot;&gt;&lt;u&gt;&lt;b&gt;PK, FK&lt;/b&gt; National_ID&lt;/u&gt;&lt;br&gt;Seniority_Level" vertex="1">
+          <mxGeometry height="80" width="170" x="140" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="t_experts" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Experts&lt;/b&gt;&lt;hr style=&quot;margin:4px 0;&quot;&gt;&lt;u&gt;&lt;b&gt;PK, FK&lt;/b&gt; National_ID&lt;/u&gt;&lt;br&gt;Field_of_Expertise" vertex="1">
+          <mxGeometry height="80" width="170" x="340" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="t_operators" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Operators&lt;/b&gt;&lt;hr style=&quot;margin:4px 0;&quot;&gt;&lt;u&gt;&lt;b&gt;PK, FK&lt;/b&gt; National_ID&lt;/u&gt;&lt;br&gt;Work_Shift" vertex="1">
+          <mxGeometry height="80" width="170" x="540" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="t_assign" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;User_Plant_Assignments&lt;/b&gt;&lt;hr style=&quot;margin:4px 0;&quot;&gt;&lt;u&gt;&lt;b&gt;PK, FK&lt;/b&gt; National_ID&lt;/u&gt;&lt;br&gt;&lt;u&gt;&lt;b&gt;PK, FK&lt;/b&gt; Plant_ID&lt;/u&gt;&lt;br&gt;Assignment_Start_Date&lt;br&gt;Granted_Access_Level" vertex="1">
+          <mxGeometry height="110" width="200" x="610" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t_plants" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Power_Plants&lt;/b&gt;&lt;hr style=&quot;margin:4px 0;&quot;&gt;&lt;u&gt;&lt;b&gt;PK&lt;/b&gt; Plant_ID&lt;/u&gt;&lt;br&gt;Plant_Name&lt;br&gt;Owner_Info&lt;br&gt;Province&lt;br&gt;City&lt;br&gt;Exact_Address&lt;br&gt;Commissioning_Date" vertex="1">
+          <mxGeometry height="155" width="180" x="910" y="37.5" as="geometry" />
+        </mxCell>
+        <mxCell id="t_inverters" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Inverters&lt;/b&gt;&lt;hr style=&quot;margin:4px 0;&quot;&gt;&lt;u&gt;&lt;b&gt;PK&lt;/b&gt; Serial_Number&lt;/u&gt;&lt;br&gt;Brand_Name&lt;br&gt;Model&lt;br&gt;Rated_Capacity&lt;br&gt;Connection_Type&lt;br&gt;&lt;i&gt;&lt;b&gt;FK&lt;/b&gt; Plant_ID&lt;/i&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;FK&lt;/b&gt; Map_Code&lt;/i&gt;" vertex="1">
+          <mxGeometry height="155" width="200" x="900" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="t_strings" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Panel_Strings&lt;/b&gt;&lt;hr style=&quot;margin:4px 0;&quot;&gt;&lt;u&gt;&lt;b&gt;PK&lt;/b&gt; String_ID&lt;/u&gt;&lt;br&gt;Panel_Count&lt;br&gt;Panel_Type&lt;br&gt;Section_Capacity&lt;br&gt;&lt;i&gt;&lt;b&gt;FK&lt;/b&gt; Inverter_Serial_Number&lt;/i&gt;&lt;br&gt;Wiring_Method&lt;br&gt;Input_Port_Number" vertex="1">
+          <mxGeometry height="155" width="220" x="540" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="t_regmaps" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Register_Maps&lt;/b&gt;&lt;hr style=&quot;margin:4px 0;&quot;&gt;&lt;u&gt;&lt;b&gt;PK&lt;/b&gt; Map_Code&lt;/u&gt;&lt;br&gt;Protocol_Name&lt;br&gt;Version" vertex="1">
+          <mxGeometry height="95" width="180" x="910" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="t_regparams" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fillColor=#f5f9ff;strokeColor=#6c8ebf;" value="&lt;b&gt;Register_Map_Parameters&lt;/b&gt;&lt;hr style=&quot;margin:4px 0;&quot;&gt;&lt;u&gt;&lt;b&gt;PK, FK&lt;/b&gt; Map_Code&lt;/u&gt;&lt;br&gt;&lt;u&gt;&lt;b&gt;PK&lt;/b&gt; Parameter_Name&lt;/u&gt;" vertex="1">
+          <mxGeometry height="80" width="210" x="1190" y="617.5" as="geometry" />
+        </mxCell>
+        <mxCell id="t_perf" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;Performance_Data&lt;/b&gt;&lt;hr style=&quot;margin:4px 0;&quot;&gt;&lt;u&gt;&lt;b&gt;PK, FK&lt;/b&gt; Inverter_Serial_Number&lt;/u&gt;&lt;br&gt;&lt;u&gt;&lt;b&gt;PK&lt;/b&gt; Timestamp&lt;/u&gt;&lt;br&gt;Voltage&lt;br&gt;Generated_Power&lt;br&gt;Generated_Energy&lt;br&gt;Frequency&lt;br&gt;Temperature&lt;br&gt;Operating_Status" vertex="1">
+          <mxGeometry height="175" width="230" x="1230" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="fk1" edge="1" parent="1" source="t_phones" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=1.5;" target="t_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk2" edge="1" parent="1" source="t_admins" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=1.5;" target="t_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk3" edge="1" parent="1" source="t_experts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=1.5;" target="t_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk4" edge="1" parent="1" source="t_operators" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=1.5;" target="t_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk5" edge="1" parent="1" source="t_assign" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=1.5;" target="t_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk6" edge="1" parent="1" source="t_assign" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=1.5;" target="t_plants">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk7" edge="1" parent="1" source="t_inverters" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=1.5;" target="t_plants">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk8" edge="1" parent="1" source="t_inverters" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=1.5;" target="t_regmaps">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk9" edge="1" parent="1" source="t_strings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=1.5;" target="t_inverters">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk10" edge="1" parent="1" source="t_regparams" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=1.5;" target="t_regmaps">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk11" edge="1" parent="1" source="t_perf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=1.5;" target="t_inverters">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
