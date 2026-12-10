@@ -30,7 +30,7 @@
 
 ### Phase 3 — Relational Schema (ER → Tables)
 
-| Format | English |
+| Format | File |
 |:--|:--|
 | 📝 Markdown | [`03-relational-schema.md`](docs/03-relational-schema.md) |
 | 🎨 Diagram source (`.drawio`) | [`relational-schema.drawio`](diagrams/relational-schema.drawio) |
@@ -38,7 +38,7 @@
 
 ### Phase 4 — SQL Implementation (MySQL)
 
-| Format | English |
+| Format | File |
 |:--|:--|
 | 📝 Markdown | [`04-sql-implementation.md`](docs/04-sql-implementation.md) |
 | 🗄️ DDL | [`schema.sql`](sql/schema.sql) |
