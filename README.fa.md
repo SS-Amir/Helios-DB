@@ -32,7 +32,7 @@
 
 > از مرحله ۳ به بعد، مستندات هر مرحله فقط به انگلیسی نگه‌داری می‌شوند. این README فارسی همچنان وضعیت کلی پروژه را پیگیری می‌کند.
 
-| قالب | انگلیسی |
+| قالب | فایل |
 |:--|:--|
 | 📝 Markdown | [`03-relational-schema.md`](docs/03-relational-schema.md) |
 | 🎨 منبع نمودار (`.drawio`) | [`relational-schema.drawio`](diagrams/relational-schema.drawio) |
@@ -42,7 +42,7 @@
 
 > مستندات این مرحله فقط به انگلیسی نگه‌داری می‌شوند.
 
-| قالب | انگلیسی |
+| قالب | فایل |
 |:--|:--|
 | 📝 Markdown | [`04-sql-implementation.md`](docs/04-sql-implementation.md) |
 | 🗄️ DDL | [`schema.sql`](sql/schema.sql) |
