@@ -81,7 +81,7 @@ Helios-DB/
 │   └── schema.svg
 ├── sql/
 │   ├── schema.sql
-│   └── queries/
+└   └── queries/
 ```
 
 </div>

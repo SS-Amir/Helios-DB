@@ -74,7 +74,7 @@ Helios-DB/
 │   └── schema.svg
 ├── sql/
 │   ├── schema.sql
-│   └── queries/
+└   └── queries/
 ```
 
 ## How to Run the SQL
