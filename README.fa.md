@@ -10,6 +10,7 @@
 - [x] مرحله ۱ — سند نیازمندی‌ها
 - [x] مرحله ۲ — مدل ER
 - [x] مرحله ۳ — طرح رابطه‌ای
+- [x] مرحله ۴ — پیاده‌سازی SQL (MySQL)
 
 ## مستندات مراحل
 ### مرحله ۱ — نیازمندی‌ها
@@ -37,6 +38,16 @@
 | 🎨 منبع نمودار (`.drawio`) | [`relational-schema.drawio`](diagrams/relational-schema.drawio) |
 | 🖼️ نمودار (SVG) | [`relational-schema.drawio.svg`](diagrams/relational-schema.drawio.svg) |
 
+### مرحله ۴ — پیاده‌سازی SQL (MySQL)
+
+> مستندات این مرحله فقط به انگلیسی نگه‌داری می‌شوند.
+
+| قالب | 🇬🇧 انگلیسی |
+|:--|:--|
+| 📝 Markdown | [`04-sql-implementation.md`](docs/04-sql-implementation.md) |
+| 🗄️ DDL | [`schema.sql`](sql/schema.sql) |
+| 🖼️ نمودار (SVG) | [`schema.svg`](diagrams/schema.svg) |
+
 ## ساختار پروژه
 </div>
 
@@ -54,6 +65,7 @@ Helios-DB/
 │   ├── 02-er-diagram.md
 │   ├── 02-er-diagram.fa.md
 │   ├── 03-relational-schema.md
+│   ├── 04-sql-implementation.md
 │   └── source/
 │       ├── Helios-db-RC.docx
 │       ├── Helios-db-RC.pdf
@@ -65,9 +77,11 @@ Helios-DB/
 │   ├── Helios-db-ER-fa.drawio
 │   ├── Helios-db-ER-fa.drawio.svg
 │   ├── relational-schema.drawio
-│   └── relational-schema.drawio.svg
-└── sql/
-    └── queries/
+│   ├── relational-schema.drawio.svg
+│   └── schema.svg
+├── sql/
+│   ├── schema.sql
+│   └── queries/
 ```
 
 </div>
@@ -97,5 +111,6 @@ _تکمیل می‌شود._
 | `v0.1-requirements` | مرحله ۱ — نیازمندی‌ها |
 | `v0.2-er-model` | مرحله ۲ — مدل ER |
 | `v0.3-relational-schema` | مرحله ۳ — طرح رابطه‌ای |
+| `v0.4-sql` | مرحله ۴ — پیاده‌سازی SQL (MySQL) |
 
 </div>

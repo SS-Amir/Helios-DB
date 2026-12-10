@@ -8,6 +8,7 @@
 - [x] Phase 1 — Requirements
 - [x] Phase 2 — ER Model
 - [x] Phase 3 — Relational Schema
+- [x] Phase 4 — SQL Implementation (MySQL)
 
 ## Phase Documents
 
@@ -35,6 +36,14 @@
 | 🎨 Diagram source (`.drawio`) | [`relational-schema.drawio`](diagrams/relational-schema.drawio) |
 | 🖼️ Diagram (SVG) | [`relational-schema.drawio.svg`](diagrams/relational-schema.drawio.svg) |
 
+### Phase 4 — SQL Implementation (MySQL)
+
+| Format | 🇬🇧 English |
+|:--|:--|
+| 📝 Markdown | [`04-sql-implementation.md`](docs/04-sql-implementation.md) |
+| 🗄️ DDL | [`schema.sql`](sql/schema.sql) |
+| 🖼️ Diagram (SVG) | [`schema.svg`](diagrams/schema.svg) |
+
 ## Repository Structure
 
 ```
@@ -49,6 +58,7 @@ Helios-DB/
 │   ├── 02-er-diagram.md
 │   ├── 02-er-diagram.fa.md
 │   ├── 03-relational-schema.md
+│   ├── 04-sql-implementation.md
 │   └── source/
 │       ├── Helios-db-RC.docx
 │       ├── Helios-db-RC.pdf
@@ -60,9 +70,11 @@ Helios-DB/
 │   ├── Helios-db-ER-fa.drawio
 │   ├── Helios-db-ER-fa.drawio.svg
 │   ├── relational-schema.drawio
-│   └── relational-schema.drawio.svg
-└── sql/
-    └── queries/
+│   ├── relational-schema.drawio.svg
+│   └── schema.svg
+├── sql/
+│   ├── schema.sql
+│   └── queries/
 ```
 
 ## How to Run the SQL
@@ -88,3 +100,4 @@ Annotated tags mark each completed phase. Use them to jump back to a finished ph
 | `v0.1-requirements` | Phase 1 — Requirements |
 | `v0.2-er-model` | Phase 2 — ER Model |
 | `v0.3-relational-schema` | Phase 3 — Relational Schema |
+| `v0.4-sql` | Phase 4 — SQL Implementation (MySQL) |
