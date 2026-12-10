@@ -1,4 +1,4 @@
-# Phase 3 — ER → Tables (Relational Schema)
+# Phase 3 - ER → Tables (Relational Schema)
 
 Input: [`02-er-diagram.md`](02-er-diagram.md)
 Diagram: [`../diagrams/relational-schema.drawio.svg`](../diagrams/relational-schema.drawio.svg) · source [`../diagrams/relational-schema.drawio`](../diagrams/relational-schema.drawio)
