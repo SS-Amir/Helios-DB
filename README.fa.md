@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-**🇬🇧 [English](README.md) | 🇮🇷 فارسی**
+**[English](README.md) | فارسی**
 
 # پروژه پایگاه داده - سیستم مدیریت پنل خورشیدی
 
@@ -14,7 +14,7 @@
 
 ## مستندات مراحل
 ### مرحله ۱ — نیازمندی‌ها
-| قالب | 🇬🇧 انگلیسی | 🇮🇷 فارسی |
+| قالب | انگلیسی | فارسی |
 |:--|:--|:--|
 | 📝 Markdown | [`01-requirements.md`](docs/01-requirements.md) | [`01-requirements.fa.md`](docs/01-requirements.fa.md) |
 | 📄 PDF | [`Helios-db-RC.pdf`](docs/source/Helios-db-RC.pdf) | [`Helios-db-RC-fa.pdf`](docs/source/Helios-db-RC-fa.pdf) |
@@ -22,7 +22,7 @@
 
 ### مرحله ۲ — مدل ER
 
-| قالب | 🇬🇧 انگلیسی | 🇮🇷 فارسی |
+| قالب | انگلیسی | فارسی |
 |:--|:--|:--|
 | 📝 Markdown | [`02-er-diagram.md`](docs/02-er-diagram.md) | [`02-er-diagram.fa.md`](docs/02-er-diagram.fa.md) |
 | 🎨 منبع نمودار (`.drawio`) | [`Helios-db-ER.drawio`](diagrams/Helios-db-ER.drawio) | [`Helios-db-ER-fa.drawio`](diagrams/Helios-db-ER-fa.drawio) |
@@ -32,7 +32,7 @@
 
 > از مرحله ۳ به بعد، مستندات هر مرحله فقط به انگلیسی نگه‌داری می‌شوند. این README فارسی همچنان وضعیت کلی پروژه را پیگیری می‌کند.
 
-| قالب | 🇬🇧 انگلیسی |
+| قالب | انگلیسی |
 |:--|:--|
 | 📝 Markdown | [`03-relational-schema.md`](docs/03-relational-schema.md) |
 | 🎨 منبع نمودار (`.drawio`) | [`relational-schema.drawio`](diagrams/relational-schema.drawio) |
@@ -42,7 +42,7 @@
 
 > مستندات این مرحله فقط به انگلیسی نگه‌داری می‌شوند.
 
-| قالب | 🇬🇧 انگلیسی |
+| قالب | انگلیسی |
 |:--|:--|
 | 📝 Markdown | [`04-sql-implementation.md`](docs/04-sql-implementation.md) |
 | 🗄️ DDL | [`schema.sql`](sql/schema.sql) |

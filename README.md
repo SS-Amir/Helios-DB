@@ -1,4 +1,4 @@
-**🇬🇧 English | 🇮🇷 [فارسی](README.fa.md)**
+**English | [فارسی](README.fa.md)**
 
 # Solar Panel Management System - Database Project
 
@@ -14,7 +14,7 @@
 
 ### Phase 1 — Requirements
 
-| Format | 🇬🇧 English | 🇮🇷 Persian |
+| Format | English | Persian |
 |:--|:--|:--|
 | 📝 Markdown | [`01-requirements.md`](docs/01-requirements.md) | [`01-requirements.fa.md`](docs/01-requirements.fa.md) |
 | 📄 PDF | [`Helios-db-RC.pdf`](docs/source/Helios-db-RC.pdf) | [`Helios-db-RC-fa.pdf`](docs/source/Helios-db-RC-fa.pdf) |
@@ -22,7 +22,7 @@
 
 ### Phase 2 — ER Model
 
-| Format | 🇬🇧 English | 🇮🇷 Persian |
+| Format | English | Persian |
 |:--|:--|:--|
 | 📝 Markdown | [`02-er-diagram.md`](docs/02-er-diagram.md) | [`02-er-diagram.fa.md`](docs/02-er-diagram.fa.md) |
 | 🎨 Diagram source (`.drawio`) | [`Helios-db-ER.drawio`](diagrams/Helios-db-ER.drawio) | [`Helios-db-ER-fa.drawio`](diagrams/Helios-db-ER-fa.drawio) |
@@ -30,7 +30,7 @@
 
 ### Phase 3 — Relational Schema (ER → Tables)
 
-| Format | 🇬🇧 English |
+| Format | English |
 |:--|:--|
 | 📝 Markdown | [`03-relational-schema.md`](docs/03-relational-schema.md) |
 | 🎨 Diagram source (`.drawio`) | [`relational-schema.drawio`](diagrams/relational-schema.drawio) |
@@ -38,7 +38,7 @@
 
 ### Phase 4 — SQL Implementation (MySQL)
 
-| Format | 🇬🇧 English |
+| Format | English |
 |:--|:--|
 | 📝 Markdown | [`04-sql-implementation.md`](docs/04-sql-implementation.md) |
 | 🗄️ DDL | [`schema.sql`](sql/schema.sql) |

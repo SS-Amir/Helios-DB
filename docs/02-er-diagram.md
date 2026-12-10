@@ -1,6 +1,6 @@
 # Phase 2 — ER Model
 
-**🇬🇧 English | 🇮🇷 [فارسی](02-er-diagram.fa.md)**
+**English | [فارسی](02-er-diagram.fa.md)**
 
 Input: [`01-requirements.md`](01-requirements.md)
 Diagram (EN): [`../diagrams/Helios-db-ER.drawio.svg`](../diagrams/Helios-db-ER.drawio.svg) · source [`../diagrams/er.drawio`](../diagrams/er.drawio)
