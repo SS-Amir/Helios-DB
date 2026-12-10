@@ -1,4 +1,4 @@
-# Phase 2 — ER Model
+# Phase 2 - ER Model
 
 **English | [فارسی](02-er-diagram.fa.md)**
 
