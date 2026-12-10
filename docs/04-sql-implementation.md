@@ -1,4 +1,4 @@
-# Phase 4 — SQL Implementation (MySQL)
+# Phase 4 - SQL Implementation (MySQL)
 
 DDL: [../sql/schema.sql](../sql/schema.sql)
 Diagram: [../diagrams/schema.svg](../diagrams/schema.svg)
